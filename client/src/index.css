@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: #0a0a0f;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+.glass {
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.glow {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+  background: linear-gradient(-45deg, #0a0a0f, #12121a, #1a1a2e, #0a0a0f);
+  background-size: 400% 400%;
+  animation: backgroundShift 15s ease infinite;
+}
+
+.health-bar {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+  transition: width 0.3s ease-out;
+}
+
+.energy-bar {
+  background: linear-gradient(90deg, #06b6d4, #22d3ee);
+  transition: width 0.3s ease-out;
+}
+
+.shield-effect {
+  animation: shieldPulse 1s ease-in-out infinite;
+}
+
+@keyframes shieldPulse {
+  0%, 100% { 
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.8);
+  }
+}
+
+.ultimate-ready {
+  animation: ultimateGlow 0.5s ease-in-out infinite;
+}
+
+@keyframes ultimateGlow {
+  0%, 100% { 
+    filter: brightness(1) drop-shadow(0 0 10px rgba(244, 63, 94, 0.5));
+  }
+  50% { 
+    filter: brightness(1.3) drop-shadow(0 0 20px rgba(244, 63, 94, 0.8));
+  }
+}
+
+.damage-flash {
+  animation: damageFlash 0.3s ease-out;
+}
+
+@keyframes damageFlash {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(2) saturate(2); }
+}
